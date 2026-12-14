@@ -22,19 +22,8 @@ health-calculator/
     └── style.css       # Custom responsive styling
 ```
 
-## 🚀 How to Run Locally
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com
-   cd health-calculator
-   ```
-
-2. **Install Flask:**
-   ```bash
-   pip install flask
-   ```
-
+## 🔗 Live App Link
+https://mylivework.pythonanywhere.com/
 3. **Start the application:**
    ```bash
    python app.py
