@@ -24,10 +24,3 @@ health-calculator/
 
 ## 🔗 Live App Link
 https://mylivework.pythonanywhere.com/
-3. **Start the application:**
-   ```bash
-   python app.py
-   ```
-
-4. **Open in your browser:**
-   Visit `http://127.0.0.1:5000`
