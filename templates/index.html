@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Calculator | Water & Focus Planner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>💧 Health Calculator 🧠</h1>
+        <p class="subtitle">Get your daily water intake & focus break schedule in seconds!</p>
+
+        <form method="POST" action="/">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="e.g., Ali" required>
+
+            <label for="weight">Your Weight (in kg)</label>
+            <input type="number" id="weight" name="weight" min="20" max="250" step="0.5" placeholder="e.g., 60" required>
+
+            <label for="hours">Daily Study / Work Hours</label>
+            <input type="number" id="hours" name="hours" min="1" max="16" step="0.5" placeholder="e.g., 4" required>
+
+            <button type="submit">✨ Calculate My Health Plan</button>
+        </form>
+
+        {% if result %}
+        <div class="results-box">
+            <h2>Hey {{ result.name }}, here is your daily plan:</h2>
+            
+            <div class="cards">
+                <div class="stat-card water-card">
+                    <span class="emoji">🥤</span>
+                    <h3>{{ result.water_liters }} Liters</h3>
+                    <p>About <strong>{{ result.water_glasses }} glasses</strong> of water today</p>
+                </div>
+
+                <div class="stat-card focus-card">
+                    <span class="emoji">⏱️</span>
+                    <h3>{{ result.focus_sessions }} Sessions</h3>
+                    <p>50-min study blocks + <strong>{{ result.break_minutes }} mins</strong> rest</p>
+                </div>
+            </div>
+
+            <div class="tip-box">
+                💡 <strong>Pro Tip:</strong> Drink 1 glass of water during every 10-minute focus break!
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
